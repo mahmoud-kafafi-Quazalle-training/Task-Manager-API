@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import TypedDict
 
-from app.domain.task import TaskStatus
+from app.constants.task_status import TaskStatus
 
 
 class TaskCreate(BaseModel):

@@ -53,6 +53,7 @@ invalid input, including a whitespace-only title, returns 422.
 
 ## Follow one request
 
-The router maps each endpoint to a controller. The controller passes validated
-request data from the schemas to the service. The service applies task rules
-and uses the in-memory repository to store domain tasks.
+`create_app()` creates one repository, service, and controller for each app
+instance. Constructor injection links them explicitly. The router calls a
+controller method, which passes validated request data to the service. The
+service applies task rules and uses the repository to store task models in memory.

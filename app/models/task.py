@@ -1,10 +1,6 @@
 from dataclasses import dataclass
-from enum import Enum
 
-
-class TaskStatus(str, Enum):
-    PENDING = "pending"
-    COMPLETED = "completed"
+from app.constants.task_status import TaskStatus
 
 
 @dataclass(frozen=True)

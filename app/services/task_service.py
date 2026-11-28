@@ -1,4 +1,5 @@
-from app.domain.task import Task, TaskStatus
+from app.constants.task_status import TaskStatus
+from app.models.task import Task
 from app.exceptions import InvalidTitleError, TaskNotFoundError
 from app.repositories.task_repository import InMemoryTaskRepository
 

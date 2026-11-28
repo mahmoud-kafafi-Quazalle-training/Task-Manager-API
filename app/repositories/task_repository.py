@@ -1,21 +1,25 @@
 from dataclasses import replace
+from itertools import count
 from threading import Lock
 
-from app.domain.task import Task, TaskStatus
+from app.constants.task_status import TaskStatus
+from app.models.task import Task
 
 
 class InMemoryTaskRepository:
     def __init__(self) -> None:
         self._tasks: dict[int, Task] = {}
-        self._next_id = 1
+        self._task_ids = count(1)
         # FastAPI can run synchronous endpoints in different threads.
         self._lock = Lock()
 
+    def _generate_next_id(self) -> int:
+        return next(self._task_ids)
+
     def add_task(self, title: str, description: str) -> Task:
         with self._lock:
-            task = Task(self._next_id, title, description)
+            task = Task(self._generate_next_id(), title, description)
             self._tasks[task.id] = task
-            self._next_id += 1
             return task
 
     def list_tasks(self) -> list[Task]:
